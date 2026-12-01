@@ -28,10 +28,6 @@ section[aria-labelledby="comparison-title"]{max-width:1024px;margin-inline:auto}
 .pipeline-hint,.pipeline-status{margin:10px 0 0;color:#60738b;font-size:.875rem;line-height:1.5}
 .pipeline-status:empty{display:none}
 
-.access-notice{margin:0 0 32px;padding:14px 18px;border:1px solid #dce5f2;border-radius:10px;background:#f5f8fd;color:#4c607a;font-size:.875rem;line-height:1.6}
-.access-notice p{margin:0}
-.access-notice code{overflow-wrap:anywhere;font-size:.95em}
-.access-notice a{color:#205bb7}
 
 /* Cool blue research-page theme. Geometry and figures retain neutral backgrounds. */
 body{background:#f6f9fd}
@@ -41,9 +37,6 @@ h1{color:#162b49;letter-spacing:-.04em}
 h1 span{color:#1762da;background:linear-gradient(115deg,#2563eb,#0891b2);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 h2{color:#1e3555}
 .section-heading{margin-bottom:22px}
-.access-notice{border-color:#d4e3f3;border-left:3px solid #3b82f6;background:#f0f6fccc;box-shadow:0 4px 16px #1b437305}
-.access-notice code{padding:2px 5px;border-radius:4px;background:#e4edf8;color:#294a73}
-.access-notice a{color:#1d5dc4;text-underline-offset:3px}
 .toolbar,.pipeline-toolbar{padding:10px 12px;border:1px solid #dce6f2;border-radius:12px;background:#f3f7fccf}
 button{border-color:#ccdbea;border-radius:8px;background:#fff;box-shadow:0 1px 2px #1b437308}
 button:hover{background:#eaf2ff;border-color:#a9c4e7}
@@ -77,3 +70,36 @@ main > section + section{border-top:1px solid #ccd9e9;padding-top:44px}
 .demo-video{max-width:1024px;margin:0 auto 56px}.demo-video video{display:block;width:100%;height:auto;aspect-ratio:3380/1440;border-radius:10px;background:#000}
 
 .mesh-panels .panel,.mesh-panels .viewport,.mesh-panels .viewer-message{background:#fff}
+
+.paper-authors, .paper-affiliations, .paper-resources {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .4rem 1.1rem;
+}
+.paper-authors a { color: inherit; text-underline-offset: .2em; }
+.paper-resources { gap: .4rem; }
+.paper-resources a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  border-radius: 2rem;
+  background: #363636;
+  color: white;
+  padding: .55rem 1rem;
+  text-decoration: none;
+}
+.paper-resources a:hover, .paper-resources a:focus-visible { background: #385878; }
+
+.paper-authors { font-size: 1.15em; }
+.paper-affiliations { font-size: 1.075em; }
+.citation { max-width: 1024px; margin: 3rem auto 0; }
+.citation p {
+  padding: 1rem 1.25rem;
+  border-radius: .6rem;
+  background: #edf2f7;
+}
+.citation .section-heading {
+  justify-content: flex-start;
+  text-align: left;
+}
