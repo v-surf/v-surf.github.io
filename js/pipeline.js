@@ -10,17 +10,13 @@ import {synchronizeFrames} from './lib/pipeline/camera.js';
 
 const root = document.querySelector('#method-pipeline');
 const status = root.querySelector('[role="status"]');
-const slider = root.querySelector('input');
-const resetButton = root.querySelector('button');
 const views = [];
-let synchronization, started = false;
+let started = false;
 const render = () => views.forEach(v => v.renderer.render(v.scene, v.camera));
 
-function reset() {
-    if (!synchronization) return;
+function frameViews(synchronization) {
     synchronization.suspend(() => {
         for (const view of views) {
-            if (!view.frame) continue;
             const vertical = THREE.MathUtils.degToRad(view.camera.fov / 2);
             const horizontal = Math.atan(Math.tan(vertical) * Math.min(...views.map(v => v.camera.aspect)));
             const distance = view.frame.radius / Math.sin(Math.min(vertical, horizontal)) * 0.54;
@@ -54,7 +50,7 @@ async function start() {
             const materials = createPointMaterials();
             const material = panel.normals ? materials.normals : materials.rgb;
             (panel.normals ? materials.rgb : materials.normals).dispose();
-            pointSize(material, Number(slider.value), renderer);
+            pointSize(material, 2, renderer);
             const view = {panel, element, viewport, renderer, camera, controls, material, scene: new THREE.Scene()};
             views.push(view);
             view.resize = new ResizeObserver(() => {
@@ -67,7 +63,7 @@ async function start() {
             });
             view.resize.observe(viewport);
         }
-        synchronization = synchronizeFrames(views, render);
+        const synchronization = synchronizeFrames(views, render);
         const base = new URL('./assets/pipeline/counter/', document.baseURI);
         const metadata = await readAsset(new URL('metadata.json', base), {json:true});
         if (metadata.version !== 3 || metadata.coordinate_space !== 'mixed' ||
@@ -108,9 +104,8 @@ async function start() {
             view.scene.add(view.cloud);
             view.element.querySelector('.viewer-message').hidden = true;
         }
-        slider.disabled = resetButton.disabled = false;
         status.textContent = '';
-        reset();
+        frameViews(synchronization);
     } catch (error) {
         for (const view of views) {
             if (view.cloud) { view.scene.remove(view.cloud); view.cloud.userData.dispose?.(); }
@@ -119,19 +114,12 @@ async function start() {
             view.element.querySelector('.viewer-message').textContent = 'Preview unavailable';
         }
         ownedGeometries.forEach(geometry => geometry.dispose());
-        status.textContent = 'The method preview could not load. Reload the page to retry.';
+        status.textContent = 'The reconstruction preview could not load. Reload the page to retry.';
         render();
         console.error(error);
     }
 }
 
-slider.addEventListener('input', () => {
-    const size = Number(slider.value);
-    root.querySelector('output').textContent = `${size} px`;
-    views.filter(view => !view.panel.voxels).forEach(view => pointSize(view.material, size, view.renderer));
-    render();
-});
-resetButton.addEventListener('click', reset);
 if ('IntersectionObserver' in globalThis) {
     const observer = new IntersectionObserver(entries => {
         if (entries.some(entry => entry.isIntersecting)) { observer.disconnect(); start(); }
