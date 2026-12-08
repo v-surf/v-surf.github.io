@@ -36,6 +36,62 @@ main {
 
 main > section ~ section { margin-block-start: var(--section-gap); }
 
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  max-width: 1184px;
+  margin-inline: auto;
+  padding: .65rem clamp(1rem, 4vw, 2.5rem);
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.page-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .3rem;
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.page-toc a {
+  padding: .35rem .5rem;
+  border-radius: var(--radius-small);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.page-toc a:hover, .page-toc a:focus-visible {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+@media (min-width: 900px) {
+  html { scroll-padding-top: 4.5rem; }
+
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+  }
+}
+
 :where(a, button, input, [tabindex]):focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
@@ -104,7 +160,7 @@ h3 {
 .paper-affiliations sup { line-height: 0; }
 .paper-resources { gap: 8px; margin-block-start: 1.25rem; }
 
-.paper-resources a, button, .benchmark-picker label span {
+.paper-resources a, .paper-resources .resource-pending, button, .benchmark-picker label span {
   border: 1px solid var(--line);
   border-radius: var(--radius-small);
   color: var(--ink);
@@ -113,7 +169,7 @@ h3 {
   font-weight: 600;
 }
 
-.paper-resources a {
+.paper-resources a, .paper-resources .resource-pending {
   display: inline-flex;
   min-height: 2.5rem;
   align-items: center;
@@ -121,6 +177,8 @@ h3 {
   padding: .4rem .85rem;
   text-decoration: none;
 }
+
+.paper-resources .resource-pending { color: var(--muted); }
 
 .paper-resources a:hover, button:not(:disabled):hover, .benchmark-picker label:hover span {
   border-color: var(--line-active);
@@ -183,7 +241,7 @@ main > .tldr { margin-block-start: clamp(2.25rem, 5.5vw, 4.25rem); }
   margin-top: 1.25rem;
 }
 
-.summary-cards li, .framework-figure, .panel, .pipeline-panel, .benchmark-chart, .citation p {
+.summary-cards li, .framework-figure, .panel, .pipeline-panel, .benchmark-chart, .citation pre {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -493,7 +551,8 @@ main > .tldr { margin-block-start: clamp(2.25rem, 5.5vw, 4.25rem); }
 
 .numerical-note { margin: 1rem 0 0; font-size: .9rem; }
 
-.citation p {
+.citation pre {
+  overflow-x: auto;
   margin: 0;
   padding: .9rem 1.1rem;
   color: var(--text);

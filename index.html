@@ -3,17 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Interactive visual surface comparisons of VSurf, VGGT-omega, and unguided Surflo.">
+  <meta name="description" content="Interactive demos of the VSurf pipeline, surface point reconstruction, and mesh reconstruction from unposed multi-view images.">
   <title>VSurf: Feed-forward Visual Surface Learning with Structured Scene States</title>
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/images/vsurf-icon.svg?v=2">
-  <link rel="stylesheet" href="css/style.css?v=regular-tldr-v1">
+  <link rel="stylesheet" href="css/style.css?v=section-navigation-v1">
   <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
   <script type="module" src="js/viewer.js?v=compact-v3"></script>
   <script type="module" src="js/pipeline.js?v=fixed-point-size-v1"></script>
   <script type="module" src="js/mesh.js?v=mesh-white-v1"></script>
   <script type="module" src="js/numerical.js?v=metric-arrows-v1"></script>
 </head>
-<body>
+<body id="top">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="#top">
+        <img src="assets/images/vsurf-icon.svg" width="30" height="30" alt="">
+        VSurf
+      </a>
+      <nav class="page-toc" aria-label="Table of contents">
+        <a href="#tldr-title">Summary</a>
+        <a href="#overview-title">Overview</a>
+        <a href="#comparison-title">Qualitative Comparison</a>
+        <a href="#mesh-reconstruction">Mesh Reconstruction</a>
+        <a href="#numerical-comparison">Numerical Comparison</a>
+        <a href="#citation-title">Citation</a>
+      </nav>
+    </div>
+  </header>
   <main>
     <header class="paper-title">
       <h1><span class="paper-wordmark">VSurf:</span>&nbsp;Feed-forward Visual Surface Learning with Structured Scene States</h1>
@@ -24,15 +40,16 @@
       </p>
       <p class="paper-affiliations"><span><sup>1</sup> The Hong Kong University of Science and Technology</span> <span><sup>2</sup> Nanjing University</span></p>
       <nav class="paper-resources" aria-label="Project resources">
-        <a href=""><svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M2 1h8l4 4v12H2z M10 1v5h4 M5 9h6 M5 12h6"/></svg> Paper</a>
-        <a href=""><svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> Code</a>
-        <a href=""><span aria-hidden="true">🤗</span> Demo</a>
+        <a href="https://arxiv.org/pdf/2612.10398"><svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M2 1h8l4 4v12H2z M10 1v5h4 M5 9h6 M5 12h6"/></svg> Paper</a>
+        <a href="https://arxiv.org/abs/2612.10398"><img src="assets/images/arxiv-icon.png" width="18" height="18" alt=""> arXiv</a>
+        <a href="https://github.com/wzpscott/VSurf"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> Code</a>
+        <a href="https://huggingface.co/papers/2612.10398"><span aria-hidden="true">🤗</span> Hugging Face</a>
       </nav>
     </header>
-    <section class="demo-video" aria-label="VSurf demonstration video">
-      <video controls autoplay muted playsinline preload="auto" width="3380" height="1440" aria-label="VSurf demonstration">
-        <source src="assets/media/demo.mp4" type="video/mp4">
-        Your browser does not support embedded video. <a href="assets/media/demo.mp4">Download the demonstration video</a>.
+    <section id="demo-video" class="demo-video" aria-label="VSurf demonstration video">
+      <video controls autoplay muted playsinline preload="auto" width="5070" height="2160" aria-label="VSurf demonstration">
+        <source src="assets/media/demo-highres/demo-web.mp4" type="video/mp4">
+        Your browser does not support embedded video. <a href="assets/media/demo-highres/demo-web.mp4">Download the demonstration video</a>.
       </video>
     </section>
     <section class="tldr" aria-labelledby="tldr-title">
@@ -166,7 +183,26 @@
     <noscript>This interactive comparison requires JavaScript and WebGL.</noscript>
     <section class="citation" aria-labelledby="citation-title">
       <div class="section-heading"><h2 id="citation-title">Citation</h2></div>
-      <p>Add the BibTeX entry here after the paper is released on arXiv.</p>
+      <pre><code>@article{wang2026vsurf,
+  title={VSurf: Feed-forward Visual Surface Learning with Structured Scene States},
+  author={Wang, Zipeng and Wu, Zehao and Xu, Dan},
+  journal={arXiv preprint arXiv:2612.10398},
+  year={2026}
+}</code></pre>
+    </section>
+    <section id="acknowledgement" aria-labelledby="acknowledgement-title">
+      <div class="section-heading"><h2 id="acknowledgement-title">Acknowledgement</h2></div>
+      <p>
+        We thank the authors of <a href="https://vgg-t.github.io/">VGGT</a>,
+        <a href="https://depth-anything-3.github.io/">Depth Anything 3</a>,
+        <a href="https://map-anything.github.io/">MapAnything</a>,
+        <a href="https://yyfz.github.io/pi3/">π³</a>,
+        <a href="https://vggt-omega.github.io/">VGGT-Ω</a>,
+        <a href="https://anttwo.github.io/surflo/">Surflo</a>,
+        and other projects for sharing their research and resources with the community.
+        Their advances in visual geometry and 3D surface reconstruction helped shape VSurf,
+        from our choice of geometry frontends to the methods we compare against.
+      </p>
     </section>
   </main>
 </body>
